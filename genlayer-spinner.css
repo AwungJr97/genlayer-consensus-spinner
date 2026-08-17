@@ -1,0 +1,16 @@
+:root {
+  --genlayer-blue: #5B5CFF;
+  --genlayer-purple: #8B5CF6;
+  --genlayer-ink: #111827;
+}
+.genlayer-spinner {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  animation: gl-rotate 1.6s linear infinite;
+}
+.genlayer-spinner svg { width: 100%; height: 100%; display: block; }
+@keyframes gl-rotate { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .genlayer-spinner { animation: none; }
+}

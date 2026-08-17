@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="GenLayer Consensus Spinner">
+  <title>GenLayer Consensus Spinner</title>
+  <desc>Animated five-validator consensus spinner inspired by GenLayer's Optimistic Democracy.</desc>
+  <style>
+    :root { --gl:#5B5CFF; --gl2:#8B5CF6; --ink:#111827; }
+    .track { fill:none; stroke:var(--ink); stroke-opacity:.10; stroke-width:4; }
+    .arc { fill:none; stroke:url(#gl); stroke-width:4; stroke-linecap:round;
+           stroke-dasharray:34 78; transform-origin:64px 64px;
+           animation:spin 1.6s linear infinite; }
+    .node { fill:url(#gl); transform-box:fill-box; transform-origin:center;
+            animation:pulse 1.6s ease-in-out infinite; }
+    .node:nth-of-type(2){animation-delay:.32s}
+    .node:nth-of-type(3){animation-delay:.64s}
+    .node:nth-of-type(4){animation-delay:.96s}
+    .node:nth-of-type(5){animation-delay:1.28s}
+    .core { fill:var(--ink); fill-opacity:.92; }
+    .coreMark { fill:white; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#F8FAFC; }
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes pulse {
+      0%,100% { opacity:.35; transform:scale(.72); }
+      35%,65% { opacity:1; transform:scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arc,.node { animation:none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B5CFF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- subtle circular track -->
+  <circle class="track" cx="64" cy="64" r="42"/>
+
+  <!-- animated consensus arc -->
+  <circle class="arc" cx="64" cy="64" r="42"/>
+
+  <!-- five validator nodes: 5 is a nod to GenLayer's first-round validator set -->
+  <g>
+    <circle class="node" cx="64" cy="22" r="5"/>
+    <circle class="node" cx="104" cy="51" r="5"/>
+    <circle class="node" cx="89" cy="98" r="5"/>
+    <circle class="node" cx="39" cy="98" r="5"/>
+    <circle class="node" cx="24" cy="51" r="5"/>
+  </g>
+
+  <!-- central decision/core mark -->
+  <circle class="core" cx="64" cy="64" r="15"/>
+  <path class="coreMark" d="M64 53 L74 64 L64 75 L54 64 Z" opacity=".95"/>
+  <circle cx="64" cy="64" r="4" fill="url(#gl)"/>
+</svg>
